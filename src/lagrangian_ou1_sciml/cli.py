@@ -198,18 +198,24 @@ def _plot_ou1_diagnostics(
             linestyle="--",
         )
 
+    ax.autoscale_view()
+    y_lo, y_hi = ax.get_ylim()
+    y_span = max(y_hi - y_lo, 1.0)
+    ax.set_ylim(y_lo - 0.24 * y_span, y_hi + 0.14 * y_span)
+
     h60 = ou1_res["horizons"]["60d"]
     ax.text(
-        0.02,
+        0.98,
         0.97,
         f"60d OOF (M={h60['n_members']}): OU1 ES={h60['ou1']['energy_score_km']:.0f} km, "
         f"Cov90={h60['ou1']['cone_coverage_90_pct']:.0f}%\n"
         f"WN ES={h60['white_noise']['energy_score_km']:.0f} km, "
         f"Cov90={h60['white_noise']['cone_coverage_90_pct']:.0f}%",
         transform=ax.transAxes,
+        ha="right",
         va="top",
         fontsize=8.0,
-        bbox={"boxstyle": "round,pad=0.35", "facecolor": "white", "alpha": 0.9, "edgecolor": "#cbd5e1"},
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": "white", "alpha": 0.92, "edgecolor": "#cbd5e1"},
     )
     ax.set_title("(d) Held-Out 60-Day 2D Ensemble Rollout (OU1 vs WN)", fontweight="bold")
     ax.set_xlabel("x position (km)")
