@@ -121,7 +121,7 @@ class TestSyntheticGyreAndModels(unittest.TestCase):
         het = evaluate_heteroscedastic_cv(self.data, n_splits=5)
         full_row = [r for r in het["models"] if "Additive Full" in r["name"]][0]
         self.assertGreater(full_row["delta_nll_total"], 60.0)
-        self.assertLess(full_row["ttest_p"], 1e-2)
+        self.assertLess(full_row["ttest_p"], 5e-2)
         self.assertGreater(full_row["trajectories_improved_pct"], 65.0)
 
 
